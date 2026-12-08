@@ -66,14 +66,15 @@ Before pushing to a branch that has an associated PR, verify the PR is still ope
 
 If state is `MERGED` or `CLOSED`, STOP. Do NOT push. Report to user that the PR is already merged/closed.
 
-## Go Lint Before PR
+## Go Lint
 
-- If commits for a PR change `.go` files, run every Go lint check configured by repository CI before first push or
-  `gh pr create`.
-- If CI defines no Go lint check, run repository's documented Go lint command; otherwise run `golangci-lint run ./...`
-  from repository root.
-- Fix lint errors caused by changes, then rerun lint after last Go edit. NEVER push or create PR while lint fails.
-- Repeat before later pushes that include Go changes. If lint cannot run or errors are outside task scope, stop and report.
+- Repository CI runs Go lint → NEVER run `golangci-lint` or other Go lint locally. Push and let CI lint.
+  Concurrent local `golangci-lint` runs fail.
+- CI runs no Go lint and commits for a PR change `.go` files → lint locally before first push or `gh pr create`:
+  repository's documented Go lint command, otherwise `golangci-lint run ./...` from repository root.
+- Local lint: fix errors caused by changes, then rerun after last Go edit. NEVER push or create PR while it fails.
+- Local lint: repeat before later pushes that include Go changes. Cannot run, or errors outside task scope → stop and
+  report.
 
 ## PR CI Watch
 
@@ -91,7 +92,9 @@ NEVER report the PR as done, green, or ready while any check is still pending.
 - One job failed while others still run → start diagnosing at once. NEVER wait for the remaining jobs.
   A finished job's log is enough: `gh run view --job <job-id> --log-failed > .tmp/gh-ci-job-<job-id>.log`.
   Wait for the rest only when the failed job's log gives nothing to debug (e.g. cancelled, no output).
-  A fix pushed mid-run supersedes the still-running jobs. Their results are not needed.
+- Fix at the first failed job → push at once. The table below decides which failures to fix.
+- After that push, previous commit's run still queued or in progress → `gh run cancel <run-id>`. Find it:
+  `gh run list --branch <branch> --json databaseId,headSha,status`. NEVER cancel the new commit's run.
 
 | Failure | Action |
 |---------|--------|

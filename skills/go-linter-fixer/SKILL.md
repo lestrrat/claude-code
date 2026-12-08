@@ -1,6 +1,6 @@
 ---
 name: go-linter-fixer
-description: Run golangci-lint on Go code and fix any issues found. Use after writing or modifying Go code, or when the user explicitly requests linting.
+description: Run golangci-lint on Go code and fix any issues found. Use when the user explicitly requests linting, or after changing Go code in a repository whose CI runs no Go lint.
 ---
 
 Run `golangci-lint run <target> > .tmp/golangci-lint.txt 2>&1` (default target `./...`), then Read/Grep the output file. Respect existing `.golangci.yml`.
