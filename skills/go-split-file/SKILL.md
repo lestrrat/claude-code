@@ -53,7 +53,7 @@ Show the user a table:
 
 Ask: "Proceed with this split? You can adjust groupings before I start."
 
-NEVER proceed without user approval.
+Never proceed without user approval.
 
 ## Step 4: Execute the split
 
@@ -62,7 +62,7 @@ For each new file in the plan:
 1. Write the `package` declaration.
 2. Copy the relevant declarations in their original order.
 3. Preserve all comments, doc strings, and blank-line spacing from the original.
-4. Do NOT manually write import blocks — `goimports` handles this in Step 5.
+4. Do not manually write import blocks — `goimports` handles this in Step 5.
 
 After all new files are created:
 

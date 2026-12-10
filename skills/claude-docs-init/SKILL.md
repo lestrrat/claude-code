@@ -20,10 +20,9 @@ Read the project root to determine:
 - **CI/CD** (.github/workflows, Makefile targets, etc.)
 - **Existing docs** (README, CONTRIBUTING, existing CLAUDE.md)
 
-### 2. Generate core docs (all projects)
+### 2. Generate core docs where they earn their place
 
-These docs apply to every repository regardless of language:
-
+These are the usual starting set. Write each one only when the repo has something non-obvious to say there: skip `dependencies.md` for a single-package repo, and skip `packages.md` when the layout is clear from the tree. Fewer accurate docs beat a full set of thin ones.
 | Doc | Content |
 |-----|---------|
 | `packages.md` | Package/module map: purpose, public API (key functions/types with signatures), key files. One section per package/module. |
@@ -39,7 +38,7 @@ Based on language/ecosystem detected in step 1, generate additional docs from th
 Create `CLAUDE.md` at project root with:
 
 1. One-line project description
-2. **Pre-Read Rules** table — maps triggers to doc files. Every doc from steps 2-3 must appear.
+2. **Pre-Read Rules** table — maps triggers to doc files. Every doc written in steps 2-3 must appear.
 3. **Cache Maintenance** section — rules for keeping docs in sync + table mapping each doc to its update trigger.
 
 ### 5. Present summary
@@ -199,16 +198,17 @@ Detect: `Cargo.toml` in project root.
 
 ## Doc Authoring Rules
 
-All docs MUST follow these rules:
+All docs must follow these rules:
 
 - Optimize for agent/LLM consumption, not human readability.
 - Terse, imperative, unambiguous. No filler, hedging, or politeness.
-- Use `→` for cause/effect. Use `NEVER`/`ALWAYS`/`MUST` for hard rules.
+- Use `→` for cause/effect.
+- State hard rules in plain words ("never X") with the reason or condition. No all-caps emphasis or "No exceptions" tags.
 - Prefer tables and bullet lists over prose.
 - One rule per bullet. No compound sentences joining unrelated rules.
 - Omit articles (`a`, `an`, `the`) where meaning is clear.
 - No redundant examples — one example per pattern is enough.
-- No motivational text. State rules only.
+- No filler motivation. Give the reason for any rule that would look arbitrary without it.
 - Commands/paths in backticks.
 
 ## CLAUDE.md Format
@@ -222,7 +222,7 @@ One-line description.
 
 ## Pre-Read Rules
 
-Read the linked doc BEFORE working in that area. No exceptions.
+Read the linked doc before working in that area. Each doc holds rules the code does not show.
 
 | Trigger | Doc |
 |---------|-----|
@@ -244,7 +244,7 @@ These docs cache repository state. Still read source before modifying code.
 
 ## Rules
 
-- NEVER overwrite an existing CLAUDE.md without showing the user a diff first.
+- Never overwrite an existing CLAUDE.md without showing the user a diff first.
 - If CLAUDE.md already exists, merge new pre-read rules and cache maintenance entries into it.
 - Read actual source code to populate docs — do not guess or hallucinate APIs.
 - For large projects (>50 packages), focus on the most important packages and note "see source for full list" for the rest.

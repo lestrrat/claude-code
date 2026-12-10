@@ -35,7 +35,7 @@ Also note:
 - Group tests that exercise the same production function/method/type under one `TestXxx` with subtests.
 - Example: `TestParseSimple`, `TestParseNested`, `TestParseEmpty`, `TestParseError` → `TestParse` with subtests `"Simple"`, `"Nested"`, `"Empty"`, `"Error"`.
 - If a group of tests share setup/teardown logic, that is a strong signal they belong together.
-- Do NOT force unrelated tests together just to reduce top-level test count.
+- Do not force unrelated tests together just to reduce top-level test count.
 
 ### Naming rules
 
@@ -55,8 +55,8 @@ Also note:
 
 - Prefer table-driven tests when a test function exercises the same code path with varying inputs/expectations.
 - Table struct fields should have clear names: `name`, `input`, `want`, `wantErr` — not `a`, `b`, `expected`.
-- Each table entry MUST have a `name` field used as `t.Run(tc.name, ...)`.
-- Do NOT force table-driven style when tests have fundamentally different setup, teardown, or assertion logic. A sequence of `t.Run` subtests with distinct bodies is fine in that case.
+- Each table entry must have a `name` field used as `t.Run(tc.name, ...)`.
+- Do not force table-driven style when tests have fundamentally different setup, teardown, or assertion logic. A sequence of `t.Run` subtests with distinct bodies is fine in that case.
 - When converting, preserve the original test's assertion logic exactly. Do not simplify or "improve" assertions.
 
 ### File placement rules
@@ -92,7 +92,7 @@ For each consolidation, show:
 
 Ask: "Proceed with this reorganization? You can adjust before I start."
 
-NEVER proceed without user approval.
+Never proceed without user approval.
 
 ## Step 4: Execute
 
@@ -102,7 +102,7 @@ Apply changes according to the approved plan:
 2. Move tests to correct `_test.go` files.
 3. Merge test files where planned.
 4. Preserve all test assertions, setup, teardown, and skip logic exactly.
-5. Do NOT manually write import blocks — `goimports` handles this in Step 5.
+5. Do not manually write import blocks — `goimports` handles this in Step 5.
 6. Remove emptied test files.
 7. Preserve test helpers and `TestMain` in their designated locations.
 
@@ -125,8 +125,8 @@ If verification fails, diagnose and fix before proceeding. A failing test after 
 
 ## Non-Goals
 
-- Do NOT change what is being tested or assertion logic.
-- Do NOT add new test cases.
-- Do NOT remove or skip existing test cases.
-- Do NOT refactor production code.
-- Do NOT change test package (`package foo_test` vs `package foo`) unless required by a move.
+- Do not change what is being tested or assertion logic.
+- Do not add new test cases.
+- Do not remove or skip existing test cases.
+- Do not refactor production code.
+- Do not change test package (`package foo_test` vs `package foo`) unless required by a move.

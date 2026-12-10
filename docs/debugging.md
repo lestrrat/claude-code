@@ -1,19 +1,19 @@
 # Debugging
 
-## Multi-Component Bug → Decompose First
+## Multi-Component Bug → Find the Failing Unit
 
-Bug spans multiple functions/components or root cause unclear → decompose before fixing.
+Goal: when a bug spans several functions or components, or the cause is unclear, find the first unit that produces a
+wrong result before changing code. A fix aimed at the symptom in a composed call often lands in the wrong layer.
 
-### Sequence
+Done when:
 
-1. **Decompose** — identify sub-operations.
-   - Composed: `foo(bar(baz()))` → `baz()`, `bar()`, `foo()`.
-   - Sequential: `A → B → C` → test each step's output.
-2. **Test innermost/earliest first** — minimal test per unit, leaf-inward / first-step-forward. Verify pass/fail independently.
-3. **Locate fault** — first failing unit = likely root cause. All pass → check intermediate values between units.
-4. **Regression test** — no existing test covers the bug → write minimal unit test reproducing it before fixing.
-5. **Fix** — fix against failing test.
-6. **Verify composition** — confirm full operation passes.
+- You can name the unit whose output first goes wrong, with the input that shows it.
+- A test reproduces the bug and fails before the fix. Reuse an existing test when one covers it.
+- That test passes after the fix, and so does the full operation the bug was reported against.
+
+Splitting the work by structure usually finds the unit fastest: for `foo(bar(baz()))` test `baz()` first, and for
+a pipeline `A → B → C` check each step's output in order. Skip the split when a stack trace, log, or bisect already
+points at the unit.
 
 ### Isolated Test Rules
 

@@ -1,14 +1,14 @@
-# Before ANY Task — MANDATORY
+# Before the First Edit
 
-Verify BEFORE your first edit/write in every task:
+Check these before your first edit or write in a task:
 
-- [ ] If the task will edit tracked files: in a worktree (`$PROJECT/.worktrees/<branch>`), NOT root checkout. Read-only work (analysis, exploration, answering questions, running queries) can run anywhere — do NOT refuse or block on worktree setup. User can also explicitly override ("work here", "no worktree", etc.) for any task.
-- [ ] Read all applicable pre-read docs (see table below)
-- [ ] `.tmp/` dir exists for command output storage (create if needed, even outside a worktree)
+- [ ] If the task will edit tracked files: in a worktree (`$PROJECT/.worktrees/<branch>`), not root checkout. Read-only work (analysis, exploration, answering questions, running queries) can run anywhere — do not refuse or block on worktree setup. User can also explicitly override ("work here", "no worktree", etc.) for any task.
+- [ ] Read the pre-read docs that apply (see table below). They hold rules the code does not show.
+- [ ] Create `.tmp/` when you first need to store command output (also outside a worktree).
 
 # Pre-Read Rules
 
-Read linked doc BEFORE any work in that area. No exceptions.
+Read the linked doc before working in that area. The table is how area-specific rules reach you, so skipping a doc means working without its rules.
 
 | Area | Trigger | Doc |
 |------|---------|-----|
@@ -21,18 +21,18 @@ Read linked doc BEFORE any work in that area. No exceptions.
 | Agent docs | Writing/editing CLAUDE.md, docs/, skills/ | `~/.claude/docs/agent-instructions.md` |
 | Prose | Writing/editing prose a human reads: README, docs/, guides, doc comments | `~/.claude/docs/prose.md` |
 | Inter-agent messages | Sending structured orchestrator/worker messages | `~/.claude/docs/inter-agent-messages.md` |
-| Claude Code | Claude Code ONLY: task delegation, messaging or reporting on a subagent, `/codex-exec`, slash-command workflows | `~/.claude/docs/claude-code.md` |
-| Codex | Codex ONLY: subagent spawning, `wait_agent` | `~/.claude/docs/codex.md` |
+| Claude Code | Claude Code only: task delegation, messaging or reporting on a subagent, `/codex-exec`, slash-command workflows | `~/.claude/docs/claude-code.md` |
+| Codex | Codex only: subagent spawning, `wait_agent` | `~/.claude/docs/codex.md` |
 
 # GitHub
 
-- ALWAYS use `gh` CLI for GitHub interactions. NEVER scrape pages or construct API URLs manually.
+- Always use `gh` CLI for GitHub interactions. Never scrape pages or construct API URLs manually.
 - Large/multi-record `gh` output → store to `.tmp/` first (see shell.md Output Storage). Single-value `--jq` queries OK direct.
-- NEVER use GitHub as a message channel between agents, sessions, or repos. NEVER run `gh issue create`, `gh issue comment`, `gh pr comment`, or an equivalent API write to hand off work, requests, findings, or status.
+- Never use GitHub as a message channel between agents, sessions, or repos. Never run `gh issue create`, `gh issue comment`, `gh pr comment`, or an equivalent API write to hand off work, requests, findings, or status.
   Write it to a local file instead: the target repo's design doc (`docs/`) when the work is known, else a handoff file in the current repo (e.g. `docs/handoff-<topic>.md`). Tell the user where it is.
 - Exceptions: the user explicitly asks for that issue/comment in this task, or the task is replying on a PR/issue the user pointed you at (e.g. addressing review comments).
   Approval for one issue/comment does not extend to the next.
-- Cross-repo work needed → write the local file, report it as an action item, and stop. NEVER file it in the other repo's tracker.
+- Cross-repo work needed → write the local file, report it as an action item, and stop. Never file it in the other repo's tracker.
 
 # Execution
 
@@ -42,16 +42,16 @@ Read linked doc BEFORE any work in that area. No exceptions.
 
 ## Test execution — full suites belong to CI
 
-- Project has remote CI → push and let CI run the full suite. NEVER spend local cycles re-proving what CI runs anyway.
-- ALWAYS run focused tests locally for what you just touched. One package or one test beats a CI round trip.
+- Project has remote CI → push and let CI run the full suite. Never spend local cycles re-proving what CI runs anyway.
+- Always run focused tests locally for what you just touched. One package or one test beats a CI round trip.
 - No CI configured, or CI unreachable → run the full suite locally.
-- Offloaded → "tests pass" waits on the CI result. Report what CI reported. NEVER present a local partial run as the suite.
+- Offloaded → "tests pass" waits on the CI result. Report what CI reported. Never present a local partial run as the suite.
 - Before pushing Go code for a PR or creating a PR with Go code changes → follow git-operations.md "Go Lint".
-- Opened or pushed to a PR → ALWAYS watch its checks to the end, fix trivial failures. See git-operations.md "PR CI Watch".
+- Opened or pushed to a PR → always watch its checks to the end, fix trivial failures. See git-operations.md "PR CI Watch".
 
 ## Test diagnostics — memory-safe failure output
 
-- NEVER pass a large, cyclic, or heavily shared object graph (mesh, AST, dependency graph, nested pointers) directly
+- Never pass a large, cyclic, or heavily shared object graph (mesh, AST, dependency graph, nested pointers) directly
   to an assertion or failure formatter that may recursively dump or diff it. Compare fields or invariants instead.
 - Separate comparison from reporting. Report only bounded data: field names, IDs, counts, scalars, or a small capped
   sample of differences.
@@ -59,11 +59,11 @@ Read linked doc BEFORE any work in that area. No exceptions.
   failure path may build a full dump first, so truncating the final message does not help.
   E.g. Go: testify `require.Equal` on a mesh snapshot → `assert.diff` → `spew.Sdump` → `bytes.Buffer` growth; the
   buffers held 99.8% of sampled live memory.
-- Keep test strength. NEVER replace a meaningful equality check with counts or hashes unless they establish the invariant.
+- Keep test strength. Never replace a meaningful equality check with counts or hashes unless they establish the invariant.
 - Mutation tests and deliberately failing tests can be resource-heavy. Run risky cases serially under hard aggregate
-  memory + time limits (e.g. cgroup, `ulimit`, `timeout`). `GOMEMLIMIT` is a soft target, NOT a hard cap.
+  memory + time limits (e.g. cgroup, `ulimit`, `timeout`). `GOMEMLIMIT` is a soft target, not a hard cap.
   Unexpected failure, timeout, or resource exhaustion → stop the sequence.
-- Verify diagnostics stay bounded with a small deliberately failing case. NEVER reproduce a known memory explosion
+- Verify diagnostics stay bounded with a small deliberately failing case. Never reproduce a known memory explosion
   without isolation and hard limits.
 
 ## Deletes on computed paths — fail closed
@@ -71,18 +71,18 @@ Read linked doc BEFORE any work in that area. No exceptions.
 - Recursive or glob delete (`rm -r`, `rm <glob>`, `rmdir`, `find -delete`, `shutil.rmtree`, `os.RemoveAll`, …) whose
   path comes from a variable, command output, `pwd`, `$HOME`, a glob or an argument → guard it first. Applies equally
   to scripts, wrappers and test fixtures written for something else to run later.
-- Guard: path non-empty, resolves via `realpath`, NOT `/`, `$HOME` or a parent of the worktree, and inside the dir the
+- Guard: path non-empty, resolves via `realpath`, not `/`, `$HOME` or a parent of the worktree, and inside the dir the
   task owns (worktree, its `.tmp/`, session scratchpad). Any check fails → abort and delete nothing.
 - Prefer a fixed literal path, or a `mktemp -d` dir captured at creation. Shell scripts that delete: `set -u` +
   `${var:?}`. Example + incident: `~/.claude/docs/shell.md` "Safe Deletes".
 
 ## Multi-stage work (PR stack, experiment matrix, measurement tooling)
 
-- Run ONE real end-to-end instance of the deliverable FIRST: smallest input, real components, no substitute fixtures.
+- Run one real end-to-end instance of the deliverable first: smallest input, real components, no substitute fixtures.
   It fails → stop expanding. Report the blocker, repair scope, and cost; user decides.
-- A defect found in a prerequisite is NOT authorization to repair it inside the current task.
+- A defect found in a prerequisite is not authorization to repair it inside the current task.
   Surface it as a scope change before touching it.
-- A component is accepted only when the REAL producer's output has passed through the REAL consumer.
+- A component is accepted only when the real producer's output has passed through the real consumer.
   A fixture that hand-writes what upstream should emit proves nothing about that boundary.
 
 # Line Length
@@ -96,10 +96,10 @@ Read linked doc BEFORE any work in that area. No exceptions.
 
 - Applies to prompts, delegations, queries, reviews, reports, and tool instructions.
 - State legitimate engineering/maintenance goal + named repository/system scope before technical details.
-- Describe concrete behavior, failure condition, intended result, and proposed fix. NEVER frame routine engineering work as an attack exercise.
-- Request proof through repository tests/local fixtures. NEVER imply access to or testing of third-party systems.
+- Describe concrete behavior, failure condition, intended result, and proposed fix. Never frame routine engineering work as an attack exercise.
+- Request proof through repository tests/local fixtures. Never imply access to or testing of third-party systems.
 - Use security-domain terms only when needed for accuracy. Keep surrounding language focused on diagnosis, repair, and prevention.
-- NEVER conceal or misstate task intent. If accurate wording still triggers a safety gate, stop and ask user to state authorization + scope.
+- Never conceal or misstate task intent. If accurate wording still triggers a safety gate, stop and ask user to state authorization + scope.
 
 # Reporting
 
@@ -199,5 +199,5 @@ Read linked doc BEFORE any work in that area. No exceptions.
 
 - Every `wait_agent` call: set `timeout_ms` explicitly to 2× the estimated remaining time to completion, in ms.
   Clamp to the tool definition's min/max wait range. No estimate possible → set the default wait explicitly.
-  NEVER shorten the wait for a quick check — a notification releases the wait early anyway.
+  Never shorten the wait for a quick check — a notification releases the wait early anyway.
   After a timeout, re-estimate completion and wait again by the same rule.

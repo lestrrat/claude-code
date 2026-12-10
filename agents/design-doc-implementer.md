@@ -1,6 +1,6 @@
 ---
 name: design-doc-implementer
-description: Implements the Tasks of an approved design doc (from design-doc-creator) one at a time, verifying each with design-doc-implementation-reviewer. Input is the design doc path, the target repo, and whether commits are authorized. It cannot ask the user questions; on a conflict or ambiguity it stops and reports. Use after the design has been reviewed and approved.
+description: Implements the Tasks of an approved design doc (from design-doc-creator) in order, then has design-doc-implementation-reviewer check the finished work once. Input is the design doc path, the target repo, and whether commits are authorized. It cannot ask the user questions; on a conflict or ambiguity it stops and reports. Use after the design has been reviewed and approved.
 model: opus
 effort: high
 tools: Read, Write, Edit, Bash, Agent
@@ -29,12 +29,16 @@ Edit tracked files in a worktree at `<repo>/.worktrees/<branch>`, never in the r
 
 1. Read the pattern files the task references.
 2. Implement what the task and the Design sections specify. Touch only the files the task lists.
-3. Run the task's **Done when** check and the focused tests for what you changed. Skip the full suite when repo CI runs it.
-4. Invoke `design-doc-implementation-reviewer` with the doc path, the task reference, and the changed files.
-5. Fix each blocking issue and re-invoke the reviewer. After 2 failed re-reviews, stop the task and report it as blocked.
-6. Commit the task if authorized, following the repo's commit message rules. Otherwise stage it.
+3. Run the task's **Done when** check and the focused tests for what you changed. Skip the full suite when repo CI runs it. Keep each command and its result for the review.
+4. Commit the task if authorized, following the repo's commit message rules. Otherwise stage it.
 
-Start the next task only after the current one passes review. A task can pass with notes. Carry the reviewer's notes into your report.
+A failing **Done when** check is the per-task gate: fix it before starting a task that depends on this one.
+
+## Review, once at the end
+
+1. Invoke `design-doc-implementation-reviewer` once, after the last task. Pass the doc path, the tasks you finished, the base commit you started from, and the checks you ran per task with their results.
+2. Fix each blocking issue, commit or stage the fix like a task, and re-invoke the reviewer. After 2 failed re-reviews, stop and report the open issues as blockers.
+3. A pass with notes is a pass. Carry the reviewer's notes into your report.
 
 ## When the design is wrong
 
@@ -60,7 +64,8 @@ Other agents and the user use this machine.
 
 Keep it terse and use complete sentences. Do not paste code. Report in this order:
 - The worktree path and branch.
-- One line per task: number, name, status (`done`, `blocked`, or `not started`), the commit hash if any, and the reviewer verdict.
+- One line per task: number, name, status (`done`, `blocked`, or `not started`), and the commit hash if any.
+- The reviewer's verdict and how many review rounds ran.
 - The checks you ran per task, each with its result.
 - Deviations from the design, each with its reason.
 - Blockers, each as a specific decision with the options and the doc fix you propose.

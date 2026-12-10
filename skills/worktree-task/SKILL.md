@@ -39,7 +39,7 @@ If either is missing, ask the user.
 
 ## Commit
 
-1. Stage only files relevant to the instructions. Do NOT stage `.tmp/` content.
+1. Stage only files relevant to the instructions. Do not stage `.tmp/` content.
 2. Write a commit message per `~/.claude/docs/git-operations.md` rules.
 3. Commit.
 
@@ -61,7 +61,7 @@ Then fast-forward `$PARENT`. Locate where `$PARENT` is checked out:
   git fetch . <branch>:$PARENT
   ```
 
-If `--ff-only` fails → rebase again, retry once. If still fails → report error, do NOT force.
+If `--ff-only` fails → rebase again, retry once. If still fails → report error, do not force.
 
 ## Cleanup
 
@@ -70,7 +70,7 @@ After successful merge:
 1. `git worktree remove $PROJECT/.worktrees/<branch>`
 2. `git branch -d <branch>`
 
-If merge failed → do NOT delete. Report the worktree path so the user can inspect.
+If merge failed → do not delete. Report the worktree path so the user can inspect.
 
 ## Report
 
@@ -83,9 +83,9 @@ Always end with:
 
 ## Rules
 
-- ALWAYS work in the worktree, NEVER in root checkout.
-- ALWAYS commit before merging — NEVER merge uncommitted work.
-- ALWAYS use `--ff-only` — NEVER create merge commits.
-- NEVER stage `.tmp/` or unrelated files.
-- NEVER force-push or use `--force`.
+- Always work in the worktree, never in root checkout.
+- Always commit before merging — never merge uncommitted work.
+- Always use `--ff-only` — never create merge commits.
+- Never stage `.tmp/` or unrelated files.
+- Never force-push or use `--force`.
 - If instructions produce no changes → report "no changes needed", cleanup worktree, stop.

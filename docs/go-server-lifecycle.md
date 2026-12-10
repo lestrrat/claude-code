@@ -1,15 +1,15 @@
 # Go Server Lifecycle
 
-Pattern for any long-lived background goroutine caller observes or stops: network listeners, workers, schedulers, file watchers, pub/sub consumers. NOT for short-lived helpers (`go func(){...}()` inside a request handler).
+Pattern for any long-lived background goroutine caller observes or stops: network listeners, workers, schedulers, file watchers, pub/sub consumers. Not for short-lived helpers (`go func(){...}()` inside a request handler).
 
 Reference impl: `github.com/lestrrat-go/acidns` — `server.go`, `internal/serverctl/serverctl.go`.
 
 ## Invariant
 
 - `Run(ctx) (*Controller, error)` — bind/setup synchronously, spawn work goroutine, return immediately.
-- Cancelling `ctx` is the ONLY way to stop. NEVER add `Start`, `Stop`, `Shutdown`, `Close`, `Quit` methods on server or controller.
+- Cancelling `ctx` is the only way to stop. Never add `Start`, `Stop`, `Shutdown`, `Close`, `Quit` methods on server or controller.
 - Returned `*Controller` is the sole handle. No other path into the running instance.
-- `Run` returns ONLY bind-time/setup errors. Runtime termination errors → reported via controller, NEVER returned from `Run`.
+- `Run` returns only bind-time/setup errors. Runtime termination errors → reported via controller, never returned from `Run`.
 
 ## Controller Surface
 
@@ -25,7 +25,7 @@ Beyond those: per-app. Examples — bound `Addr()` (for port=0), drop counters, 
 
 `ErrServerClosed` sentinel recorded on controller for ctx-driven clean exit → distinguishes clean shutdown from genuine failure. Sub-package transports re-export it so `errors.Is` matches across layers.
 
-Callers MUST treat `ErrServerClosed` as success: `if err := ctrl.Wait(); err != nil && !errors.Is(err, ErrServerClosed) { ... }`. Bare `err != nil` fatals on every clean shutdown.
+Callers must treat `ErrServerClosed` as success: `if err := ctrl.Wait(); err != nil && !errors.Is(err, ErrServerClosed) { ... }`. Bare `err != nil` fatals on every clean shutdown.
 
 Multiple variants sharing infra (e.g. UDP/TCP/TLS/QUIC) → extract `Done`/`Err`/`Wait` plumbing into tiny internal package (acidns uses `internal/serverctl`), each variant's controller embeds `Core` by value. Implemented once, promoted automatically.
 

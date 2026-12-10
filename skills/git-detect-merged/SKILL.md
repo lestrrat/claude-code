@@ -13,15 +13,15 @@ Detect whether local branches and worktrees have their changes already merged in
 `/git-detect-merged [target-branch] [trunk-branch]`
 
 - `target-branch` — branch to check against. Default: `main`.
-- `trunk-branch` — branch the scope pre-filter measures against when it differs from the target. Default: `main`. Pass it ONLY in repos whose trunk is not `main` (e.g. `master`).
+- `trunk-branch` — branch the scope pre-filter measures against when it differs from the target. Default: `main`. Pass it only in repos whose trunk is not `main` (e.g. `master`).
 
 ## Run the detector
 
 `~/.claude/scripts/git-detect-merged [target-branch] [trunk-branch]`
 
-The script performs the entire detection: candidate selection, scope pre-filter, regular- and squash-merge classification, and active-work status. NEVER re-derive any part of it by hand. The fail-closed logic lives in the script, and a hand-run `git branch --merged` misses squash merges and ignores the scope pre-filter.
+The script performs the entire detection: candidate selection, scope pre-filter, regular- and squash-merge classification, and active-work status. Never re-derive any part of it by hand. The fail-closed logic lives in the script, and a hand-run `git branch --merged` misses squash merges and ignores the scope pre-filter.
 
-Exit codes: `0` → table produced, `1` → runtime error, `2` → usage error. Non-zero → report the error and STOP.
+Exit codes: `0` → table produced, `1` → runtime error, `2` → usage error. Non-zero → report the error and stop.
 
 ## Output
 
@@ -49,7 +49,7 @@ Read the `upstream` line before the table. A target that is behind its upstream 
 | `worktree` | Absolute path, or `-` when the branch has no worktree |
 | `reason` | Why the status is not clean, or `-` when it is |
 
-`clean` is the ONLY status meaning "safe to delete". The other three each block deletion:
+`clean` is the only status meaning "safe to delete". The other three each block deletion:
 
 | Status | Meaning |
 |--------|---------|
