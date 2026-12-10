@@ -18,5 +18,8 @@ Bug spans multiple functions/components or root cause unclear → decompose befo
 ### Isolated Test Rules
 
 - One unit per test. Assert only that unit's behavior.
-- Self-contained. No shared fixtures/external state.
+- Share expensive deterministic fixtures within one test process only when cached objects stay immutable after construction.
+- Key shared fixtures by every input that affects construction; verify equal inputs reuse one fixture and differing inputs do not.
+- Clone or rebuild fixtures before mutation; never share mutable state across tests.
+- Do not parallelize tests that share fixtures until the fixture and its dependencies are concurrency-safe and measured.
 - Name after behavior: `TestBazReturnsValidToken` not `TestBaz`.

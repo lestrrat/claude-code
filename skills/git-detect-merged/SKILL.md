@@ -1,6 +1,7 @@
 ---
 name: git-detect-merged
 description: Detect whether local branches/worktrees have been merged into a target branch (default: main), including squash merges. Args: [target-branch]
+model: haiku
 ---
 
 # Git Detect Merged
