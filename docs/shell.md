@@ -50,6 +50,35 @@ Port in use, stale server, hung process you did NOT start:
 - Pick a different port, or work around it.
 - Genuinely blocked → report to the user with the PID and command line, and let them decide.
 
+## Safe Deletes
+
+Rule owner: `CLAUDE.md.global` "Deletes on computed paths — fail closed". This section gives the pattern + why.
+
+- Temp dir → create with `mktemp -d`, keep the path in a variable at once, delete only that variable:
+  `work=$(mktemp -d); …; rm -rf -- "${work:?}"`.
+- Any other computed path → run it through a guard like this before deleting:
+
+```bash
+set -eu
+target=$(realpath -e -- "${1:?target path required}")
+owned=$(realpath -e -- "${OWNED_ROOT:?set OWNED_ROOT to the dir this task owns}")
+case "$owned" in
+  / | "$HOME") echo "refuse: owned root is $owned" >&2; exit 1 ;;
+esac
+case "$target" in
+  "$owned"/?*) ;;                      # strictly inside the owned dir
+  *) echo "refuse: $target is not inside $owned" >&2; exit 1 ;;
+esac
+rm -rf -- "$target"
+```
+
+- Script, not Bash tool call: the "Syntax Rules" ban on `case` covers tool calls only.
+- NEVER `rm -rf "$dir"/*` → empty `$dir` turns it into `rm -rf /*`. Delete the dir itself with `${dir:?}`.
+
+Why (dated incident, 2026-12-10): an agent's test wrapper ran `here=$(pwd); rm -rf "$here"/* …` from an already
+deleted working dir. `$here` was empty, the command became `rm -rf /*`, and it deleted parts of the owner's home dir
+(`~/.local/bin`, `~/.local/share`, `~/.local/go`, podman storage, `~/.cache`) before it was killed.
+
 ## Output Storage
 
 Store output to `$PROJECT_DIR/.tmp/<tool>-<slug>.<ext>` first, then Read/Grep the file, when output is any of:
