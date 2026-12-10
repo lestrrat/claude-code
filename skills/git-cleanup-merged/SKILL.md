@@ -28,21 +28,21 @@ Detection compares branches against the local `$TARGET`, so it must match the re
    - Otherwise → `git fetch <remote> $TARGET:$TARGET`.
 3. Already up to date → continue silently. Say what moved otherwise (old and new short SHA).
 
-The sync fails (no upstream, diverged history, dirty checkout blocking the merge, network error) → report the error and STOP. NEVER reset, force-update, or stash to get past it, and NEVER continue with a stale `$TARGET`.
+The sync fails (no upstream, diverged history, dirty checkout blocking the merge, network error) → report the error and stop. Never reset, force-update, or stash to get past it, and never continue with a stale `$TARGET`.
 
 ### 2. Detect merged branches
 
 Use the `git-detect-merged` skill with the same args. It returns the TSV table that drives every later step — branch, merge type, status, worktree path, reason.
 
-Detection exited non-zero → report the error and STOP. NEVER fall back to a hand-run `git branch --merged`.
+Detection exited non-zero → report the error and stop. Never fall back to a hand-run `git branch --merged`.
 
-Detection reported a non-zero `behind` count → STOP before step 3. `$TARGET` is missing the merges it was asked about, so the table understates what is merged, and deleting from it is safe but the run is incomplete. Tell the user the count and ask them to bring `$TARGET` up to date, then re-run.
+Detection reported a non-zero `behind` count → stop before step 3. `$TARGET` is missing the merges it was asked about, so the table understates what is merged, and deleting from it is safe but the run is incomplete. Tell the user the count and ask them to bring `$TARGET` up to date, then re-run.
 
 ### 3. Build cleanup candidates
 
 - Include a row if and only if its `status` is exactly `clean`.
 - Every other row is skipped, carrying its `reason` verbatim into the summary.
-- NEVER widen this rule. `dirty`, `checked-out`, and `unknown` all mean detection could not prove the branch is safe to delete, and `unknown` in particular means it could not read the state at all.
+- Never widen this rule. `dirty`, `checked-out`, and `unknown` all mean detection could not prove the branch is safe to delete, and `unknown` in particular means it could not read the state at all.
 
 ### 4. Present summary
 
@@ -57,7 +57,7 @@ If there are no candidates, say so and stop.
 
 ### 5. Confirm
 
-Ask the user for a single confirmation before proceeding. Do NOT proceed without approval. This confirmation covers `-D` for branches marked squash-merged in the summary — their merge was already verified by patch-id in detection.
+Ask the user for a single confirmation before proceeding. Do not proceed without approval. This confirmation covers `-D` for branches marked squash-merged in the summary — their merge was already verified by patch-id in detection.
 
 ### 6. Execute cleanup
 
@@ -68,8 +68,8 @@ Ask the user for a single confirmation before proceeding. Do NOT proceed without
 
 ## Rules
 
-- NEVER delete `$TARGET` or `main`. Detection already excludes both; do not re-add them by hand.
-- NEVER modify remote branches. Step 1 is the only place remote tracking refs change, via fetch.
+- Never delete `$TARGET` or `main`. Detection already excludes both; do not re-add them by hand.
+- Never modify remote branches. Step 1 is the only place remote tracking refs change, via fetch.
 - Use `-d` (safe delete) for regular merges. `-D` for squash-merged branches is pre-approved by the step 5 confirmation; any other `-D` requires explicit user approval.
 - If a worktree removal fails, report the error and continue with the remaining items.
 - If a branch delete fails, report the error and continue with the remaining items.

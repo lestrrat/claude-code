@@ -13,8 +13,8 @@ Run `golangci-lint run <target> > .tmp/golangci-lint.txt 2>&1` (default target `
 
 Rules:
 - Minimal, targeted changes. Preserve original logic.
-- NEVER commit or run git commands.
-- Do NOT auto-fix if it might change behavior or involves security/architecture. Report those and ask user.
+- Never commit or run git commands.
+- Do not auto-fix if it might change behavior or involves security/architecture. Report those and ask user.
 
 ## Verify
 

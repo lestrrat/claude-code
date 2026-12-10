@@ -72,8 +72,8 @@ Read `.tmp/design-chat/design.md` after Codex completes.
 
 ## Step 4: Review
 
-Read the design. Be adversarial — your job is to stress-test the reasoning, not rubber-stamp it.
-Challenge WHY before evaluating HOW. A well-implemented bad idea is worse than a rough sketch of the right idea.
+Read the design. Test the reasoning before the mechanics: a well-built design for the wrong approach costs more
+than a rough sketch of the right one.
 
 Write `.tmp/design-chat/review-N.md` (N = current round) with:
 
@@ -107,9 +107,8 @@ Run Codex to revise:
 codex exec --sandbox workspace-write "Read .tmp/design-chat/design.md (current design) \
 and .tmp/design-chat/review-N.md (review feedback). \
 Revise the design in-place at .tmp/design-chat/design.md to address all must-fix issues. \
-Pay special attention to why-challenges — if the reviewer questioned your rationale, \
-strengthen it with concrete reasoning or change the approach if you cannot justify it. \
-Do not hand-wave — if you chose X over Y, explain what makes X better for THIS problem. \
+For each why-challenge, give concrete reasoning for the choice, or change the approach if you cannot. \
+Where you chose X over Y, say what makes X better for this problem. \
 Consider suggestions but use your judgment on those. \
 Add a changelog section at the bottom noting what changed in this revision."
 ```
@@ -139,10 +138,10 @@ Ask the user if they want to move the design to a permanent location (e.g., `doc
 
 ## Rules
 
-- NEVER edit `design.md` yourself — only Codex writes/revises it.
-- NEVER skip the review step — always read and evaluate before approving.
-- NEVER approve a design with `must-fix` issues remaining.
-- ALWAYS ground reviews in the original brief — don't introduce new requirements mid-loop.
-- ALWAYS let Codex read relevant source files — don't paste large code blocks in prompts.
+- Leave substantive changes to Codex so the design keeps one author. Fix typos and broken references yourself, and list
+  them in your next review.
+- Never approve a design with `must-fix` issues remaining.
+- Ground reviews in the original brief. New requirements mid-loop move the target Codex is revising toward.
+- Let Codex read relevant source files instead of pasting large code blocks into prompts.
 - If Codex fails or times out, retry once. If still fails, report to user.
 - Keep Codex prompts focused. Reference file paths, don't inline content.

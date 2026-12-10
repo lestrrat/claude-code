@@ -11,7 +11,7 @@ Delegate a task to `codex exec` for non-interactive execution.
 - Tasks where reasoning effort is low
 - Parallelizable subtasks that don't need Claude Code's full context
 
-## When NOT to use
+## When not to use
 
 - Tasks requiring edits to files already being worked on in this session
 - Tasks needing heavy reasoning or multi-step planning
@@ -37,8 +37,8 @@ Flags:
 
 ## Rules
 
-- NEVER pass destructive instructions (delete, force-push, reset) to codex exec.
-- NEVER use `--dangerously-bypass-approvals-and-sandbox`.
+- Never pass destructive instructions (delete, force-push, reset) to codex exec.
+- Never use `--dangerously-bypass-approvals-and-sandbox`.
 - Always use `--sandbox workspace-write -c "sandbox_workspace_write.network_access=true"` for sandboxed execution.
-- Store output in `.tmp/` — NEVER `/tmp/`.
+- Store output in `.tmp/` — never `/tmp/`.
 - If codex exec fails or times out, fall back to handling the task directly.

@@ -4,15 +4,16 @@ Rules for authoring CLAUDE.md, docs/, and other agent-consumed files.
 
 ## Wording
 
-- Optimize ALL text for agent/LLM consumption, not human readability.
+- Optimize all text for agent/LLM consumption, not human readability.
 - Terse, imperative, unambiguous. No filler, hedging, or politeness.
-- Use `→` for cause/effect. Use `NEVER`/`ALWAYS`/`MUST` for hard rules.
+- Use `→` for cause/effect.
+- State hard rules in plain words ("never X", "always Y") followed by the reason or the condition they apply under. No all-caps (`NEVER`, `MUST`, `MANDATORY`), "CRITICAL"/"IMPORTANT" labels, or "No exceptions" tags. Claude follows plain instructions closely; shouting reads as a signal to spend extra effort, and causes over-application.
 - Prefer tables and bullet lists over prose.
 - One rule per bullet. No compound sentences joining unrelated rules.
 
 ## Structure
 
-- `CLAUDE.md.global` is loaded into EVERY conversation. Keep it minimal — only rules that apply universally.
+- `CLAUDE.md.global` is loaded into every conversation. Keep it minimal — only rules that apply universally.
 - Detail belongs in `docs/` files, referenced via the pre-read rules table.
 - Each `docs/` file covers one topic. Do not merge unrelated topics.
 
@@ -22,21 +23,21 @@ Rules for authoring CLAUDE.md, docs/, and other agent-consumed files.
 - Omit subjects when the agent is the implied actor (e.g., "Read file first" not "You should read the file first").
 - Use shorthand: `e.g.`, `i.e.`, `→`, `+`, `vs.`, `/` for alternatives.
 - No redundant examples — one example per pattern is enough.
-- No filler motivation ("this is important because…", "be diligent"). Load-bearing rationale — the why that stops a rule from being simplified away — is allowed, placed AFTER the rule (see "Rationale — load-bearing, subordinated").
+- No filler motivation ("this is important because…", "be diligent"). Load-bearing rationale — the why that stops a rule from being simplified away — is allowed, placed after the rule (see "Rationale — load-bearing, subordinated").
 
 ## Content Guidelines
 
 - Rules must be actionable. No vague guidance ("be careful", "consider").
-- Negative rules (`NEVER X`) must include the correct alternative (`NEVER X. Use Y instead.`).
+- Negative rules ("never X") must include the correct alternative ("Never X. Use Y instead.").
 - Commands/paths in backticks. Exact syntax, not paraphrased descriptions.
 - When a rule has exceptions, state them inline (`X — except when Y`).
 - Group related rules under a heading. Keep heading names short.
 
 ## Ordering — rule first
 
-- Every section/bullet LEADS with the operative rule. Rationale, history, edge cases AFTER.
+- Every section/bullet leads with the operative rule. Rationale, history, edge cases after.
 - First sentence of a block answers "what do I do"; the rest answers "why / when not".
-- NEVER bury an instruction in a parenthetical or at the tail of a rationale paragraph — promote it to the block's lead.
+- Never bury an instruction in a parenthetical or at the tail of a rationale paragraph — promote it to the block's lead.
 
 ## Canonical owners — never restate
 
@@ -58,6 +59,17 @@ Rules for authoring CLAUDE.md, docs/, and other agent-consumed files.
 
 - Bold marks exactly: (1) the one operative imperative per block, (2) anchor names other files quote, (3) literal state/flag values. Nothing else.
 - No intensifier bold (**never**, **only**, **all** as lone words). When most lines are bold, none stand out.
+- No all-caps words for emphasis (see "Wording"). Literal values that are caps by nature (`PASS`, `MERGED`, env vars) stay.
+
+## Goals over scripts
+
+- Give the goal, the reason, and what "done" looks like. Prescribe fixed steps only where order or completeness
+  matters (destructive git sequences, approval gates, a script's exit-code contract).
+- No "verify again" rituals and no review of every intermediate step. Put one check on the finished result, with
+  clear criteria and a retry cap.
+- Say when delegating pays off. Do not require a specific subagent for a job one command or one agent can do.
+- No reasoning scaffolds ("think step by step", `<brainstorm>` tags). Raise the `effort` setting instead.
+- Show real limits (time, retries, budgets) instead of hiding them or setting them too low for the task.
 
 ## Rationale — load-bearing, subordinated
 

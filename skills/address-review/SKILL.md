@@ -5,7 +5,7 @@ description: Triage a single code-review comment. First verify the claim against
 
 # Address Review
 
-Given one review comment, decide whether it should be fixed. NEVER assume the reviewer is right. NEVER edit code before user confirms the plan.
+Given one review comment, decide whether it should be fixed. Never assume the reviewer is right. Never edit code before user confirms the plan.
 
 ## Input
 
@@ -23,7 +23,7 @@ User supplies the review comment as text or paste. May include file path, line n
      - `subjective` — naming/style/wording/architecture call with no correctness issue
      - `already-fixed` — branch already addresses it
      - `constraint-driven` — only resolvable with info outside the code (deadlines, ownership, policy)
-3. **If outcome is not `valid`**: stop. Report analysis to the user (see Report). Do NOT enter plan mode. Do NOT edit. For `subjective` or `constraint-driven`, present the trade-off and ask the user what to do — do not decide for them.
+3. **If outcome is not `valid`**: stop. Report analysis to the user (see Report). Do not enter plan mode. Do not edit. For `subjective` or `constraint-driven`, present the trade-off and ask the user what to do — do not decide for them.
 4. **If outcome is `valid`**: enter plan mode (`EnterPlanMode`).
    - Inside plan mode, do further read-only investigation as needed: what files change, what tests cover or need to cover the fix, blast radius.
    - Draft the smallest fix that addresses the verified issue. No opportunistic cleanup.
@@ -35,9 +35,9 @@ User supplies the review comment as text or paste. May include file path, line n
 - Prefer the smallest proof that establishes validity. Read the file, grep for callers, run a focused test — do not boil the ocean.
 - If existing tests already cover the claimed behavior, run them. Their pass/fail is strong evidence.
 - If the claim is behavioral and uncovered, note that a regression test should accompany the fix (include it in the plan).
-- NEVER add a test that just encodes the reviewer's preference when behavior is intentionally unspecified.
+- Never add a test that just encodes the reviewer's preference when behavior is intentionally unspecified.
 
-## Report (when NOT entering plan mode)
+## Report (when not entering plan mode)
 
 Plain text, no headings required. Include:
 
@@ -53,4 +53,4 @@ The plan presented via `ExitPlanMode` should cover:
 - Verified problem (one line) and where it lives (file:line)
 - Files to change and the shape of the change
 - Tests to add or run
-- Anything intentionally NOT touched and why
+- Anything intentionally not touched and why

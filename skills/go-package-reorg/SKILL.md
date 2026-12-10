@@ -17,7 +17,7 @@ The package name is inferred from the `package` declaration in the `.go` files.
 
 Read all `.go` files in the target directory. For each file, identify:
 
-- **Dominant responsibility** — from actual types/functions/methods/tests inside, NOT from filename.
+- **Dominant responsibility** — from actual types/functions/methods/tests inside, not from filename.
 - **Content/name mismatch** — filename does not reflect what the file actually contains.
 - **Suffix smell** — `_core`/`_impl`/`_base`/`_misc`/`_helpers`/`_v2`/`_round2` name layering or authoring order, not responsibility. Flag for rename or merge regardless of size.
 - **Name-family sprawl** — several files sharing a prefix or stem (e.g. `parser_a.go`, `parser_b.go`, `parser_c.go`; `foo.go` + `foo_helper.go`). Flag for consolidation review.
@@ -40,17 +40,17 @@ Design a new file layout around coherent responsibility groups.
 
 - Target ~500–1000 lines per handwritten file.
 - If one file grows too large, split by coherent responsibility, not arbitrarily.
-- Do NOT create tiny placeholder files unless the file owns a real coherent concept.
+- Do not create tiny placeholder files unless the file owns a real coherent concept.
 - If code is too small to justify a standalone file, fold into closest coherent owner.
 - Prefer merging five tiny leaf files into one coherent `node_leaf.go` over leaving many 20–50 line files.
 - Prefer one more themed file over one oversized mixed-responsibility file.
 
 ### Consolidation rules
 
-- Files sharing a prefix/stem (`parser_*.go`) MUST be reviewed as one family. Merge into one file when the combined size fits the sizing target and the contents form one concept.
+- Files sharing a prefix/stem (`parser_*.go`) must be reviewed as one family. Merge into one file when the combined size fits the sizing target and the contents form one concept.
 - Different names for one responsibility (`foo.go`, `foo_util.go`, `foo_stuff.go`) → merge into the file named for that responsibility.
 - Family exceeds the sizing target → keep split, but along responsibility lines with consistent suffixes (`parser_element.go`, `parser_attr.go`), not arbitrary parts.
-- Shared prefix with unrelated contents → NOT a family. Rename to the real responsibility instead of merging.
+- Shared prefix with unrelated contents → not a family. Rename to the real responsibility instead of merging.
 - Apply the same rule to `*_test.go` families: `foo_test.go`, `foo_extra_test.go`, `foo_more_test.go` → `foo_test.go`.
 
 ### Placement rules
@@ -60,7 +60,7 @@ Design a new file layout around coherent responsibility groups.
 - Context/state-machine internals → `*_context.go`, `*_state.go`, or similar.
 - Subsystem declarations/types → group under subsystem-specific files (e.g., `dtd_attr.go`, `dtd_elem.go`).
 - Namespace/base/tree helpers → with their owning concept, not scattered.
-- Do NOT collapse unrelated concepts into one file merely to reduce file count.
+- Do not collapse unrelated concepts into one file merely to reduce file count.
 
 ### Test file rules
 
@@ -71,8 +71,8 @@ Design a new file layout around coherent responsibility groups.
 
 ### Generated file rules
 
-- Generated files MUST include `gen` in filename.
-- NEVER edit generated files by hand.
+- Generated files must include `gen` in filename.
+- Never edit generated files by hand.
 - Update owning generator directives or commands so regenerated output uses new filename.
 
 ## Step 3: Present plan and get approval
@@ -88,7 +88,7 @@ Include a summary of renames, merges, splits, and deletions.
 
 Ask: "Proceed with this reorganization? You can adjust before I start."
 
-NEVER proceed without user approval.
+Never proceed without user approval.
 
 ## Step 4: Execute
 
@@ -96,7 +96,7 @@ Apply renames/moves/splits/merges according to the approved plan:
 
 1. Create new files with correct `package` declaration.
 2. Move declarations preserving original order, comments, doc strings, and spacing.
-3. Do NOT manually write import blocks — `goimports` handles this in Step 5.
+3. Do not manually write import blocks — `goimports` handles this in Step 5.
 4. Consolidate tests to match new ownership boundaries.
 5. Remove emptied files.
 6. Regenerate generated files after renames/splits.
@@ -120,6 +120,6 @@ If verification fails, diagnose and fix before proceeding.
 
 ## Non-Goals
 
-- Do NOT redesign public API unless required for structural consistency.
-- Do NOT make opportunistic behavior changes.
-- Do NOT change semantics just because code moved.
+- Do not redesign public API unless required for structural consistency.
+- Do not make opportunistic behavior changes.
+- Do not change semantics just because code moved.
