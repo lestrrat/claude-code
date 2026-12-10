@@ -66,6 +66,16 @@ Read linked doc BEFORE any work in that area. No exceptions.
 - Verify diagnostics stay bounded with a small deliberately failing case. NEVER reproduce a known memory explosion
   without isolation and hard limits.
 
+## Deletes on computed paths — fail closed
+
+- Recursive or glob delete (`rm -r`, `rm <glob>`, `rmdir`, `find -delete`, `shutil.rmtree`, `os.RemoveAll`, …) whose
+  path comes from a variable, command output, `pwd`, `$HOME`, a glob or an argument → guard it first. Applies equally
+  to scripts, wrappers and test fixtures written for something else to run later.
+- Guard: path non-empty, resolves via `realpath`, NOT `/`, `$HOME` or a parent of the worktree, and inside the dir the
+  task owns (worktree, its `.tmp/`, session scratchpad). Any check fails → abort and delete nothing.
+- Prefer a fixed literal path, or a `mktemp -d` dir captured at creation. Shell scripts that delete: `set -u` +
+  `${var:?}`. Example + incident: `~/.claude/docs/shell.md` "Safe Deletes".
+
 ## Multi-stage work (PR stack, experiment matrix, measurement tooling)
 
 - Run ONE real end-to-end instance of the deliverable FIRST: smallest input, real components, no substitute fixtures.
